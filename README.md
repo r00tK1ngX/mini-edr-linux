@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Flask](https://img.shields.io/badge/flask-3.x-green.svg)](https://flask.palletsprojects.com/)
 [![SQLite](https://img.shields.io/badge/sqlite-WAL%20mode-lightgrey.svg)](https://www.sqlite.org/)
-[![Tests](https://img.shields.io/badge/tests-302%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-303%20passed-brightgreen.svg)](tests/)
 [![Dashboard](https://img.shields.io/badge/ui-Minimal%20Cyberpunk%20SOC-22d3ee.svg)](templates/)
 [![License](https://img.shields.io/badge/license-MIT-purple.svg)](LICENSE)
 
@@ -89,7 +89,7 @@ Xem sơ đồ chi tiết và các sequence diagrams tại [docs/ARCHITECTURE.md]
 | **Agent Collector** | `psutil` & Python Standard Lib | Thu thập tài nguyên phần cứng, tiến trình, mạng |
 | **Cryptography** | `hashlib` (SHA-256), `secrets` | Băm tệp FIM, sinh token bảo mật |
 | **Frontend UI** | HTML5, Modern CSS3, Vanilla ES6+ | Giao diện Minimal Cyberpunk SOC, Be Vietnam Pro WOFF2 (Offline), Modals, Toast |
-| **Testing Framework** | `pytest` | **302 bài test** tự động đạt 100% tỷ lệ vượt qua từ Unit đến E2E & Security |
+| **Testing Framework** | `pytest` | **303 bài test** tự động đạt 100% tỷ lệ vượt qua từ Unit đến E2E & Security |
 
 ---
 
@@ -144,7 +144,7 @@ mini-edr-linux/
 ├── scripts/                     # Scripts hỗ trợ và tiện ích
 │   ├── seed_demo_data.py        # Sinh dữ liệu mẫu chân thực phục vụ demo
 │   └── simulate_attack_scenario.py # Mô phỏng tấn công E2E tương tác / --auto
-├── tests/                       # Bộ 302 ca kiểm thử tự động (100% Pass)
+├── tests/                       # Bộ 303 ca kiểm thử tự động (100% Pass)
 │   ├── test_agent_client.py
 │   ├── test_agent_orchestrator.py
 │   ├── test_alert_management.py
@@ -299,6 +299,14 @@ Giao diện được thiết kế theo phong cách **Minimal Cyberpunk — SOC C
 4. **Nhật ký sự kiện (`/events`):**
    - Nhật ký kiểm toán 100 sự kiện an ninh mới nhất (lọc theo Mức độ, Loại sự kiện) kèm nút **`XEM JSON`** để đọc chi tiết evidence.
 
+### Ảnh chụp minh chứng thực tế (Live Demo Screenshots)
+
+Bộ ảnh chụp trực tiếp từ trình duyệt kết nối Flask Server & Linux Agent thật được lưu tại [`docs/assets/demo/`](docs/assets/demo/) và báo cáo chi tiết tại [`docs/DEMO_EXECUTION_REPORT.md`](docs/DEMO_EXECUTION_REPORT.md):
+
+| Tổng quan SOC (`/dashboard`) | Giám sát tiến trình (`Kiểm tra`) | Minh chứng sự cố (`Minh chứng`) |
+|---|---|---|
+| ![Dashboard Overview](docs/assets/demo/01-dashboard-overview.png) | ![Process Monitoring](docs/assets/demo/03-process-monitoring.png) | ![Alert Evidence](docs/assets/demo/07-alert-evidence.png) |
+
 ---
 
 ## 7. Động cơ Phát hiện & Quy tắc An ninh (Detection Engine)
@@ -363,7 +371,7 @@ Vòng đời cảnh báo tuân thủ nghiêm ngặt máy trạng thái hữu h�
 
 ## 10. Kiểm thử Hệ thống (Testing & Verification)
 
-Dự án sở hữu bộ kiểm thử tự động toàn diện gồm **302 ca kiểm thử** bao phủ toàn bộ các tầng kiến trúc từ Unit, Integration, Security, Threat Simulation đến E2E:
+Dự án sở hữu bộ kiểm thử tự động toàn diện gồm **303 ca kiểm thử** bao phủ toàn bộ các tầng kiến trúc từ Unit, Integration, Security, Threat Simulation đến E2E:
 
 ```bash
 # Kích hoạt môi trường và chạy toàn bộ kiểm thử
@@ -372,7 +380,7 @@ Dự án sở hữu bộ kiểm thử tự động toàn diện gồm **302 ca k
 
 Kết quả thực nghiệm:
 ```text
-============================= 302 passed in 17.73s =============================
+============================= 303 passed in 19.04s =============================
 ```
 
 Chạy riêng từng bộ kiểm thử chuyên biệt:
@@ -406,6 +414,7 @@ Chạy riêng từng bộ kiểm thử chuyên biệt:
 Dự án cung cấp bộ tài liệu kiến trúc và đặc tả chi tiết trong thư mục `docs/` và `audit/`:
 
 - ⚡ **[docs/QUICK_DEMO_GUIDE.md](docs/QUICK_DEMO_GUIDE.md):** Tài liệu hướng dẫn vận hành và trình diễn nhanh Mini EDR trong 5–7 phút (Quick Demo & Operation Guide).
+- 📸 **[docs/DEMO_EXECUTION_REPORT.md](docs/DEMO_EXECUTION_REPORT.md):** Báo cáo thực thi demo trực tiếp và bộ 11 ảnh chụp màn hình minh chứng thực tế ([`docs/assets/demo/`](docs/assets/demo/)).
 - 📘 **[docs/USER_GUIDE_DEMO.md](docs/USER_GUIDE_DEMO.md):** Tài liệu hướng dẫn cài đặt, vận hành Web Dashboard, thực hành demo các chức năng và kịch bản báo cáo nhanh 5–7 phút (bằng tiếng Việt).
 - ✅ **[docs/USER_GUIDE_ACCEPTANCE_REPORT.md](docs/USER_GUIDE_ACCEPTANCE_REPORT.md):** Báo cáo nghiệm thu cuối cùng tài liệu hướng dẫn và kết quả kiểm thử End-to-End 10/10 bước.
 - 🎓 **[docs/THESIS_DEFENSE_QA.md](docs/THESIS_DEFENSE_QA.md):** Cẩm nang 8 câu hỏi phản biện học thuật chuyên sâu (Giải trình tại sao chọn pure Python thay vì eBPF, tại sao chọn SQLite WAL thay vì PostgreSQL, cách khắc phục TOCTOU symlink race, xử lý PID reuse, và phân tích biên FP/FN).
