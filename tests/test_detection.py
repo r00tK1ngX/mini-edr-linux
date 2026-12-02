@@ -683,3 +683,36 @@ def test_fim_dropped_binary_and_process_exec_correlation_e2e(db_path, sample_end
     assert correlated_alert["severity"] == "critical"
     assert "backdoor.elf" in correlated_alert["title"]
 
+
+def test_shell_spawn_rule_handles_none_exe_path_in_snapshot(db_path, sample_endpoint):
+    """Regression test: kernel processes with exe_path=None must not crash snapshot evaluation."""
+    engine = DetectionEngine(database_path=db_path)
+    agent_id = sample_endpoint["agent_id"]
+
+    observations = [
+        {
+            "pid": 55,
+            "ppid": 2,
+            "process_name": "kswapd0",
+            "exe_path": None,
+            "username": None,
+            "parent_name": None,
+            "cpu_percent": 2.0,
+            "memory_percent": 0.0,
+        },
+        {
+            "pid": 7777,
+            "ppid": 1,
+            "process_name": "nc",
+            "exe_path": "/tmp/nc",
+            "username": "kali",
+            "cpu_percent": 1.0,
+            "memory_percent": 0.5,
+        },
+    ]
+
+    result = engine.evaluate_process_snapshot(agent_id, snapshot_id=99, observations=observations)
+    assert result["observations_evaluated"] == 2
+    assert result["detections_count"] >= 1
+    assert any(a["rule_id"] == "rule-process-suspicious-path" for a in result["alerts"])
+

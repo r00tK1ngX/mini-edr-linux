@@ -457,10 +457,10 @@ class ProcessShellSpawnRule(BaseRule):
         if not self.enabled:
             return None
 
-        proc_name = context.get("process_name", "")
-        exe_path = context.get("exe_path", "")
-        username = context.get("username", "")
-        parent_name = context.get("parent_name", "")
+        proc_name = context.get("process_name") or ""
+        exe_path = context.get("exe_path") or ""
+        username = context.get("username") or ""
+        parent_name = context.get("parent_name") or ""
 
         is_shell = proc_name in self.target_shells or any(
             exe_path.endswith(f"/{sh}") for sh in self.target_shells
