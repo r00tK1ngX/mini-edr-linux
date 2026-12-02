@@ -157,7 +157,8 @@ mini-edr-linux/
 │   ├── test_security_reliability.py # Kiểm thử bảo mật (SQLi, DOM XSS, CSRF, Token)
 │   └── ...
 ├── docs/                        # Tài liệu hướng dẫn & đặc tả kỹ thuật chi tiết
-│   ├── USER_GUIDE_DEMO.md       # Hướng dẫn cài đặt, sử dụng Dashboard & Demo 5-7 phút
+│   ├── QUICK_DEMO_GUIDE.md      # Hướng dẫn vận hành & trình diễn nhanh 5-7 phút
+│   ├── USER_GUIDE_DEMO.md       # Hướng dẫn cài đặt, sử dụng Dashboard & Demo chi tiết
 │   ├── USER_GUIDE_ACCEPTANCE_REPORT.md # Báo cáo nghiệm thu hướng dẫn sử dụng & E2E
 │   ├── THESIS_DEFENSE_QA.md     # Cẩm nang 8 câu hỏi phản biện học thuật
 │   ├── ARCHITECTURE.md          # Đặc tả kiến trúc, sơ đồ ERD & sequence
@@ -404,6 +405,7 @@ Chạy riêng từng bộ kiểm thử chuyên biệt:
 
 Dự án cung cấp bộ tài liệu kiến trúc và đặc tả chi tiết trong thư mục `docs/` và `audit/`:
 
+- ⚡ **[docs/QUICK_DEMO_GUIDE.md](docs/QUICK_DEMO_GUIDE.md):** Tài liệu hướng dẫn vận hành và trình diễn nhanh Mini EDR trong 5–7 phút (Quick Demo & Operation Guide).
 - 📘 **[docs/USER_GUIDE_DEMO.md](docs/USER_GUIDE_DEMO.md):** Tài liệu hướng dẫn cài đặt, vận hành Web Dashboard, thực hành demo các chức năng và kịch bản báo cáo nhanh 5–7 phút (bằng tiếng Việt).
 - ✅ **[docs/USER_GUIDE_ACCEPTANCE_REPORT.md](docs/USER_GUIDE_ACCEPTANCE_REPORT.md):** Báo cáo nghiệm thu cuối cùng tài liệu hướng dẫn và kết quả kiểm thử End-to-End 10/10 bước.
 - 🎓 **[docs/THESIS_DEFENSE_QA.md](docs/THESIS_DEFENSE_QA.md):** Cẩm nang 8 câu hỏi phản biện học thuật chuyên sâu (Giải trình tại sao chọn pure Python thay vì eBPF, tại sao chọn SQLite WAL thay vì PostgreSQL, cách khắc phục TOCTOU symlink race, xử lý PID reuse, và phân tích biên FP/FN).
